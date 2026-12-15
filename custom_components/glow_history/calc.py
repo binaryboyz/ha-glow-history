@@ -39,33 +39,6 @@ def build_hourly(
     ]
 
 
-def accumulate(
-    hours: list[tuple[int, float]],
-    base_energy: float,
-    base_cost: float,
-    rate_p_per_kwh: float,
-    standing_p_per_day: float,
-    include_standing: bool,
-) -> tuple[list[tuple[int, float, float]], list[tuple[int, float, float]]]:
-    """Return (energy_rows, cost_rows) as (hour_ts, value_this_hour, running_sum).
-
-    Cost is in pounds: kWh x unit rate, plus 1/24 of the daily standing charge
-    for every hour (if enabled).
-    """
-    standing_per_hour = standing_p_per_day / 100 / 24 if include_standing else 0.0
-    energy_sum = base_energy
-    cost_sum = base_cost
-    energy_rows: list[tuple[int, float, float]] = []
-    cost_rows: list[tuple[int, float, float]] = []
-    for hour_ts, kwh in hours:
-        cost = kwh * rate_p_per_kwh / 100 + standing_per_hour
-        energy_sum += kwh
-        cost_sum += cost
-        energy_rows.append((hour_ts, kwh, round(energy_sum, 6)))
-        cost_rows.append((hour_ts, round(cost, 6), round(cost_sum, 6)))
-    return energy_rows, cost_rows
-
-
 def latest_data_ts(readings: dict[int, float]) -> int | None:
     """End time (epoch) of the newest half-hour slot with real usage."""
     slots = [ts for ts, v in readings.items() if v]

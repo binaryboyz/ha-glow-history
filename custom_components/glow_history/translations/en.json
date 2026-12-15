@@ -29,22 +29,96 @@
   "options": {
     "step": {
       "init": {
-        "title": "Tariff and import settings",
-        "description": "Rates are in pence, as shown on your bill. Changing them reprices only the most recent days (the look-back window).",
+        "title": "Tariffs and import settings",
+        "description": "Your tariffs, oldest first. Each one applies from its start date until the next one starts; the first also covers everything before it.\n\n{tariffs}\n\nAdding, editing or removing a tariff re-prices your history from that tariff's start date (it takes seconds and uses data already in Home Assistant).",
+        "menu_options": {
+          "add_tariff": "Add a tariff change",
+          "pick_edit": "Edit a tariff",
+          "pick_remove": "Remove a tariff",
+          "settings": "Import settings"
+        }
+      },
+      "add_tariff": {
+        "title": "Add a tariff change",
+        "description": "Rates in pence, as on your bill. For a single-rate tariff, make the night rate the same as the day rate.",
         "data": {
-          "electricity_unit_rate": "Electricity unit rate (p/kWh)",
-          "electricity_standing_charge": "Electricity standing charge (p/day)",
-          "gas_unit_rate": "Gas unit rate (p/kWh)",
-          "gas_standing_charge": "Gas standing charge (p/day)",
+          "name": "Tariff name",
+          "start": "Starts on (from midnight)",
+          "electricity_peak_rate": "Electricity day rate (peak)",
+          "electricity_offpeak_rate": "Electricity night rate (off-peak)",
+          "offpeak_start": "Off-peak starts",
+          "offpeak_end": "Off-peak ends",
+          "clock": "Off-peak times follow",
+          "electricity_standing_charge": "Electricity standing charge",
+          "gas_unit_rate": "Gas rate",
+          "gas_standing_charge": "Gas standing charge",
+          "ev_hours_offpeak": "Hours when the EV charged count as off-peak"
+        },
+        "data_description": {
+          "ev_hours_offpeak": "For smart tariffs (e.g. E.ON Next Drive Smart) that charge the whole home at the off-peak rate during smart-charging slots. Needs an EV energy sensor in Import settings."
+        }
+      },
+      "edit_tariff": {
+        "title": "Edit tariff",
+        "description": "Rates in pence, as on your bill. For a single-rate tariff, make the night rate the same as the day rate.",
+        "data": {
+          "name": "Tariff name",
+          "start": "Starts on (from midnight)",
+          "electricity_peak_rate": "Electricity day rate (peak)",
+          "electricity_offpeak_rate": "Electricity night rate (off-peak)",
+          "offpeak_start": "Off-peak starts",
+          "offpeak_end": "Off-peak ends",
+          "clock": "Off-peak times follow",
+          "electricity_standing_charge": "Electricity standing charge",
+          "gas_unit_rate": "Gas rate",
+          "gas_standing_charge": "Gas standing charge",
+          "ev_hours_offpeak": "Hours when the EV charged count as off-peak"
+        },
+        "data_description": {
+          "ev_hours_offpeak": "For smart tariffs (e.g. E.ON Next Drive Smart) that charge the whole home at the off-peak rate during smart-charging slots. Needs an EV energy sensor in Import settings."
+        }
+      },
+      "pick_edit": {
+        "title": "Edit a tariff",
+        "data": { "tariff": "Tariff" }
+      },
+      "pick_remove": {
+        "title": "Remove a tariff",
+        "description": "Hours it covered are re-priced with the tariff before it.",
+        "data": { "tariff": "Tariff" }
+      },
+      "settings": {
+        "title": "Import settings",
+        "data": {
           "include_standing_charge": "Include standing charges in cost",
           "scan_interval_hours": "Check for new data every (hours)",
           "lookback_days": "Re-check the last (days)",
-          "backfill_days": "History to import on first run (days)"
+          "backfill_days": "History to import on first run (days)",
+          "ev_energy_entity": "EV charging energy sensor (optional)",
+          "ev_threshold_kwh": "EV counts as charging from"
         },
         "data_description": {
           "lookback_days": "Late or corrected readings within this many days are picked up on each run.",
-          "backfill_days": "Only used the very first time. Bright keeps about 13 months."
+          "backfill_days": "Only used the very first time. Bright keeps about 13 months.",
+          "ev_energy_entity": "A sensor with long-term statistics that totals EV charging kWh, e.g. from TeslaMate or your charger. Used by tariffs where EV hours count as off-peak.",
+          "ev_threshold_kwh": "An hour counts as an EV charging hour when the sensor rises by at least this much."
         }
+      }
+    },
+    "error": {
+      "duplicate_start": "Another tariff already starts on this date.",
+      "bad_date": "That isn't a valid date."
+    },
+    "abort": {
+      "last_tariff": "You need at least one tariff, so the only one can't be removed. Edit it instead.",
+      "not_found": "That tariff no longer exists."
+    }
+  },
+  "selector": {
+    "clock": {
+      "options": {
+        "local": "UK clock time (moves with British Summer Time)",
+        "gmt": "GMT all year"
       }
     }
   },
@@ -52,6 +126,10 @@
     "import_now": {
       "name": "Import now",
       "description": "Fetch the latest readings from Glowmarkt immediately instead of waiting for the next scheduled run."
+    },
+    "reprice_history": {
+      "name": "Re-price history",
+      "description": "Work out every cost and the day/night split again from the stored readings and your tariff history. Normally automatic; use if something looks out of step."
     }
   }
 }
