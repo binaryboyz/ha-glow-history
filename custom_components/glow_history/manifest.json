@@ -2,16 +2,16 @@
   "domain": "glow_history",
   "name": "Glow History Import",
   "codeowners": [
-    "@binarboyz"
+    "@binaryboyz"
   ],
   "config_flow": true,
   "dependencies": [
     "recorder"
   ],
-  "documentation": "https://github.com/binarboyz/ha-glow-history",
+  "documentation": "https://github.com/binaryboyz/ha-glow-history",
   "integration_type": "service",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/binarboyz/ha-glow-history/issues",
+  "issue_tracker": "https://github.com/binaryboyz/ha-glow-history/issues",
   "requirements": [],
-  "version": "1.0.1"
+  "version": "1.1.0"
 }
